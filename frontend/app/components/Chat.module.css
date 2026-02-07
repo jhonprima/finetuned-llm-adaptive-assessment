@@ -1,0 +1,332 @@
+/* frontend/app/components/Chat.module.css */
+
+/* --- Container Utama (Jendela Chat) --- */
+.modalContainer {
+  position: fixed;
+  bottom: 90px;
+  right: 30px;
+  width: 380px;
+  height: 550px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+
+  /* ANIMASI HALUS SAAT MEMBUKA */
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom right;
+}
+
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- HEADER BARU --- */
+.modalHeader {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.headerTitleContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- TOMBOL IKON (Header) --- */
+.iconButton {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.iconButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+.closeButton {
+  composes: iconButton;
+}
+
+.closeButton:hover {
+  background-color: rgba(239, 68, 68, 0.8); /* Merah saat hover close */
+  color: white;
+}
+
+/* --- BODY CHAT --- */
+.chatBody {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+/* --- HISTORY SECTION --- */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 0;
+}
+
+.historyHeader {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+  font-weight: 600;
+  margin: 5px 15px 10px 15px;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+  border-left: 3px solid transparent;
+}
+
+.historyItem:last-child {
+  border-bottom: none;
+}
+
+.historyItem:hover {
+  background-color: #f9fafb;
+  border-left-color: #cbd5e1;
+}
+
+.historyItemActive {
+  background-color: #eff6ff;
+  border-left-color: #6366f1;
+}
+
+.historyItemActive .historyTitle {
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.historyTitle {
+  font-size: 0.9rem;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  margin-right: 10px;
+}
+
+.deleteButton {
+  background: transparent;
+  border: none;
+  color: #d1d5db;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  opacity: 0; /* Tersembunyi default */
+}
+
+.historyItem:hover .deleteButton {
+  opacity: 1; /* Muncul saat hover */
+}
+
+.deleteButton:hover {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+/* --- BUBBLE PESAN --- */
+.messageBubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background-color: #6366f1;
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.botMessage {
+  align-self: flex-start;
+  background-color: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* --- MARKDOWN --- */
+.markdownContent p { margin-bottom: 0.5em; }
+.markdownContent p:last-child { margin-bottom: 0; }
+.markdownContent ul, .markdownContent ol { margin-left: 20px; margin-bottom: 0.5em; }
+.markdownContent pre {
+  background-color: #f3f4f6;
+  padding: 8px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.75rem;
+  margin: 5px 0;
+  color: #1f2937;
+}
+.markdownContent code {
+  background-color: rgba(0,0,0,0.05);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8em;
+}
+
+/* --- FOOTER & INPUT --- */
+/* frontend/app/components/Chat.module.css */
+
+/* ... bagian atas tetap sama ... */
+
+/* --- Footer & Input --- */
+.chatFooter {
+  padding: 12px;
+  background-color: white;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chatForm {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end; /* PENTING: Tombol kirim tetap di bawah saat input membesar */
+}
+
+.chatInput {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 18px; /* Radius sedikit disesuaikan untuk kotak */
+  outline: none;
+  font-size: 0.85rem;
+  transition: border-color 0.2s;
+  
+  /* Styling khusus Textarea */
+  resize: none;       /* Hilangkan tuas tarik manual di pojok */
+  overflow-y: auto;   /* Scrollbar otomatis muncul jika melebihi max-height */
+  min-height: 44px;   /* Tinggi dasar (1 baris) */
+  max-height: 120px;  /* Batas maksimal "bengkak" (sekitar 5 baris) */
+  line-height: 1.5;   /* Jarak antar baris teks */
+  font-family: inherit; /* Pastikan font sama dengan body */
+}
+
+.chatInput:focus {
+  border-color: #6366f1;
+}
+
+.sendButton {
+  /* ... style tombol tetap sama ... */
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  
+  /* Sedikit margin bawah agar sejajar dengan baris teks terakhir */
+  margin-bottom: 3px; 
+}
+
+/* ... sisanya tetap sama ... */
+
+.sendButton:hover:not(:disabled) {
+  background-color: #4f46e5;
+  transform: scale(1.05);
+}
+
+.sendButton:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* --- TOMBOL FLOATING --- */
+.chatBubble {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chatBubble:hover {
+  transform: scale(1.1) rotate(-5deg);
+}

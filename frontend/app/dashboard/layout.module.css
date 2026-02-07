@@ -1,0 +1,78 @@
+/* File: frontend/app/(dashboard)/layout.module.css */
+/* CSS Layout Utama Dashboard - Modern & Responsive */
+
+/* ========== Wrapper Utama ========== */
+.layoutWrapper {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-attachment: fixed;
+}
+
+/* ========== Area Konten Utama ========== */
+.mainContent {
+  flex-grow: 1;
+  margin-left: 250px; /* Lebar sidebar */
+  padding: 2.5rem;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Untuk konten yang lebih lebar pada layar besar */
+@media (min-width: 1600px) {
+  .mainContent {
+    padding: 3rem 4rem;
+  }
+}
+
+/* ========== Responsive - Tablet ========== */
+@media (max-width: 992px) {
+  .mainContent {
+    margin-left: 0;
+    width: 100%;
+    padding: 2rem;
+  }
+}
+
+/* ========== Responsive - Mobile ========== */
+@media (max-width: 768px) {
+  .mainContent {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ========== Animasi Smooth untuk Loading ========== */
+.mainContent > * {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Custom Scrollbar ========== */
+.mainContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mainContent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mainContent::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.mainContent::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}

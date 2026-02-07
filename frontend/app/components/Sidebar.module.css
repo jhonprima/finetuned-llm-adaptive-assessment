@@ -1,0 +1,130 @@
+/* File: frontend/app/components/Sidebar.module.css */
+
+/* Kontainer utama sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px; /* Lebar sidebar */
+    height: 100vh; /* Tinggi penuh layar */
+    position: fixed; /* Tetap di tempat saat scroll */
+    left: 0;
+    top: 0;
+    background-color: #ffffff; /* Warna putih */
+    border-right: 1px solid #e7e7e7; /* Garis batas kanan */
+    padding: 1.5rem 1rem;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Judul (mis. Cyber E-Learning) */
+.title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 2rem;
+    padding-left: 0.5rem;
+}
+
+/* Area navigasi */
+.nav {
+    flex-grow: 1; /* Mendorong profile ke bawah */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Jarak antar link */
+}
+
+/* Tampilan link navigasi */
+.navLink {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #374151; /* Warna teks abu-abu */
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Link saat di-hover */
+.navLink:hover {
+    background-color: #f3f4f6; /* Abu-abu sangat muda */
+    color: #111827; /* Hitam */
+}
+
+/* Link yang sedang aktif (jika kita tambahkan 'usePathname' nanti) */
+.navLinkActive {
+    background-color: #eef2ff; /* Biru muda */
+    color: #4f46e5; /* Biru */
+    font-weight: 600;
+}
+
+/* Ikon di dalam link */
+.icon {
+    margin-right: 0.75rem;
+    width: 20px;
+    height: 20px;
+}
+
+/* === Profile & Logout di Bawah === */
+
+.profileBox {
+    margin-top: auto; /* Mendorong ini ke bawah */
+    padding-top: 1.5rem;
+    border-top: 1px solid #e7e7e7; /* Garis pemisah */
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pisahkan profile dan tombol logout */
+}
+
+.profileInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.profileIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0; /* Placeholder jika tidak ada gambar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f46e5;
+}
+
+.profileDetails {
+    line-height: 1.2;
+}
+
+.profileName {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #111827;
+}
+
+.profileEmail {
+    font-size: 0.75rem;
+    color: #6b7280;
+    /* Mencegah email panjang merusak layout */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px; 
+}
+
+/* Tombol Logout */
+.logoutButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.logoutButton:hover {
+    background-color: #fef2f2; /* Merah muda */
+    color: #ef4444; /* Merah */
+}

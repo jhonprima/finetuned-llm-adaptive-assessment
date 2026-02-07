@@ -1,0 +1,36 @@
+# =========================================================
+# REQUIREMENTS UNTUK BACKEND FASTAPI (Untuk Local Dev/RTX 3050)
+# =========================================================
+
+# FastAPI & Server
+fastapi
+uvicorn[standard]
+
+# Konfigurasi & Model Data (Pydantic V2 dan Validasi Email)
+pydantic>=2.0
+pydantic-settings
+email-validator # Wajib untuk validasi EmailStr (dari pydantic[email])
+
+# Keamanan & Auth
+passlib[bcrypt] # Untuk hashing kata sandi
+python-jose[cryptography] # Untuk JSON Web Tokens (JWT)
+
+# Database & Vector Search
+firebase-admin
+pinecone # Paket Pinecone versi baru
+langchain
+langchain-core
+langchain-community
+
+# Model AI & Utility
+transformers
+sentence-transformers
+accelerate # Wajib untuk memuat model Qwen di GPU/CPU
+# PyMuPDF dan TQDM sudah ada di bawah
+PyMuPDF
+tqdm 
+argon2_cffi
+
+
+
+requests

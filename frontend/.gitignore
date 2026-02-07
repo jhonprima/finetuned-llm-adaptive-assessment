@@ -1,0 +1,43 @@
+# --- FOLDER LINGKUNGAN & DEPENDENCIES ---
+**/node_modules/
+**/venv/
+**/__pycache__/
+**/.next/
+**/out/
+**/build/
+.vercel/
+
+# --- MODEL AI & CACHE (SANGAT BERAT) ---
+# Menghapus cache HuggingFace dan file model safetensors yang bergiga-giga
+**/hf_model_cache/
+**/*.safetensors
+**/*.bin
+**/*.pt
+**/*.pth
+
+# --- DOKUMEN, DATASET & MEDIA ---
+# Agar folder data_rag dan experiments tetap bersih di GitHub
+**/*.pdf
+**/*.docx
+**/*.zip
+**/*.csv
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/uploads/
+**/*.txt
+
+# --- KEAMANAN & RAHASIA (KRUSIAL) ---
+# Mencegah kebocoran kunci akses Firebase dan API keys
+**/.env*
+**/serviceAccountKey.json
+**/finetune_firebase.json
+
+# --- SYSTEM FILES ---
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
